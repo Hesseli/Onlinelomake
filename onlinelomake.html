@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="fi-FI">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Language" content="fi-FI">
+<link rel="stylesheet" href="styles/muotoilu-oplomake.css">
+<title>Untitled Document</title>
+</head>
+
+<body>
+	<div id="a4"> <!--Määritellään sivulle koko-->
+		<div id="marginaali"> <!--Määritellään marginaalit sivun reunoista-->
+			<div id="isannoitsijantodistus">
+				<div id="logo">
+					<img src="assets/op/op-koti-logo.png" height="60px" width="170px">
+				</div>
+				<div id="kk-ja-vuosi">
+					<p>Tammikuu 2023 1(8)</p>
+				</div>
+				<div id="otsikko">
+					<h1>ISÄNNÖITSIJÄNTODISTUS</h1><br>
+				</div>
+				<div id="paivamaara">
+					<p>Päivämäärä: <input type="date" id="dateField"></p>
+				</div>
+			</div>
+			<div id="todistuksen-kohde">
+				<div id="otsikko-1">
+					<h1>1 TODISTUKSEN KOHDE</h1>
+				</div>
+				<div id="todistusboxi"> <!--Tämä div sisältää kaikki todistuksen kohde laaitkon sisällä olevat elementit-->
+					<form class="form-marginaali">
+						<label for="ynimi"><span>*</span>Yhtiön nimi</label>
+						<input type="text" id="ynimi" name="ynimi" size="59" class="vasensarake1" required>
+						<label for="ytunnus"><span>*</span>Y-tunnus</label>
+						<input type="text" id="ytunnus" name="ytunnus" size="16" class="oikeasarake1" required><br>
+						<label for="yrek"><span>*</span>Yhtiön rekisteröimispäivä</label>
+						<input type="text" id="yrek" name="yrek" size="18" class="vasensarake1" required>
+						<label for="yvoim"><span>*</span>Voimassa olevan yhtiöjärjestyksen pvm</label>
+						<input type="text" id="yvoim" name="yvoim" size="16" class="oikeasarake1" required><br>
+						<label for="huon"><span>*</span>Huoneisto</label>
+						<input type="text" id="huon" name="huon" size="29" class="vasensarake1" required>
+						<label for="osoi"><span>*</span>Kiinteistön sijaintipaikan osoite</label>
+						<input type="text" id="osoi" name="osoi" size="26" class="oikeasarake1" required><br>
+						<label for="osnum"><span>*</span>Osakkeiden numerot</label>
+						<input type="text" id="osnum" name="osnum" size="30" class="vasensarake1" required>
+						<label for="osluk"><span>*</span>Osakkeiden lukumäärä</label>
+						<input type="text" id="osluk" name="osluk" size="26" class="oikeasarake1" required><br>
+						<label for="sähkos"><span>*</span>Yhtiö on siirtynyt sähköiseen osakehuoneistorekisteriin:</label>
+						<input type="text" id="sähkos" name="sähkos" size="49" class="oikeasarake1" required>
+					</form>
+				</div>
+			</div>
+			<div id="huoneiston-tiedot"> <!--Tämä div sisältää kaikki huoneiston tiedot laatikon sisällä olevat elementit-->
+				<div id="otsikot-2-2_1">
+					<h1>2 HUONEISTON TIEDOT</h1>
+					<h2>2.1 Perustiedot</h2>
+				</div>
+				<div id="huoneistoboxi" class="boxi">
+					<div id="2_1_1">
+						<form>
+							<h3>2.1.1 Huoneiston yhtiöjärjestyksen mukainen käyttötrakoitus<span>*</span></h3>
+							<input type="checkbox" name="check" onclick="onlyOne(this)" required>
+							<label for="asuinhuoneisto">Asuinhuoneisto</label>
+							<label for="liikehuoneisto" id="liikhuo">Liikehuoneisto</label>
+							<input type="checkbox" name="check" onclick="onlyOne(this)" class="oikeacheckbox" required><br>
+							<input type="checkbox" name="check" onclick="onlyOne(this)" required>
+							<label for="toimistohuoneisto">Toimistohuoneisto</label>
+							<label for="varasto" id="varasto">Varasto</label>
+							<input type="checkbox" name="check" onclick="onlyOne(this)" class="oikeacheckbox" required><br>
+							<input type="checkbox" name="check" onclick="onlyOne(this)" required>
+							<label for="muu, mika">Muu, mikä?</label><input type="text" size="30" class="oikeasarake1"><br>
+							<label for="mahdollisesti poikkeava voimassaolevan rakennusluvan mukainen kayttotarkoitus">Mahdollisesti poikkeava voimassaolevan rakennusluvan mukainen käyttötarkoitus</label>
+							<input type="text" size="47" id="poikkeava" class="oikeasarake1">
+						</form>
+					</div>
+					<div id="sijainti-2_1_2">
+						<form>
+							<h3>2.1.2 Huoneiston sijainti</h3>
+							<label for="tun"><span>*</span>Tunnus</label>
+							<input type="text" id="tun" size="13" required>
+							<label for="ker"><span>*</span>Kerros</label>
+							<input type="text" id="ker" size="13" class="oikeasarake1" required><br>
+							<label for="muu">Muu sijaintitieto</label>
+							<input type="text" id="muu" size="30" class="oikeasarake1">
+						</form>
+					</div>
+				</div>
+				<div id="huoneistoboxi-2" class="boxi">
+					<div id="2_1_3">
+						<form>
+							<h3>2.1.3 Huoneiston pinta-ala</h3>
+							<label for="pinta-ala"><span>*</span>Yhtiöjärjestyksen mukainen pinta-ala</label>
+							<input type="text" size="13" required><label for="m2" class="oikeasarake1">m²</label><br>
+							<label for="mitattu"><span>*</span>Huoneisto on tarkistusmitattu (SFS 5139)</label>
+							<input type="checkbox" name="check1" onclick="onlyOne1(this)" id="kylla" required><label for="kylla">kyllä</label>
+							<label for="ei" id="ei">ei</label><input type="checkbox" name="check1" onclick="onlyOne1(this)" class="oikeacheckbox" required><br>
+							<label for="tarkistettu_pinta-ala">Tarkistusmitattu pinta-ala</label>
+							<label for="m2" class="oikeasarake1">m²</label><input type="text" size="20" class="oikeasarake1"><br><br>
+							<label for="jyvitetty_pinta-ala"><span>*</span>Jyvitetty pinta-ala</label><label for="m2" class="oikeasarake1">m²</label>
+							<input type="text" size="20" class="oikeasarake1" required>	
+						</form>
+					</div>
+					<div id="2_1_4">
+						<form>
+							<h3>2.1.4 Yhtiöjärjestyksen mukainen huoneiden lukumäärä</h3>
+							<label for="huontyyp"><span>*</span>Huoneistotyyppi</label>
+							<input type="text" size="30" class="oikeasarake1" required>
+						</form>
+					</div>
+					<div id="2_1_5">
+						<form>
+							<h3>2.1.5 Muut osakkaan hallintaan kuuluvat tilat, pinta-ala ja sijainti</h3>
+							<textarea name="hallinta" cols="46" rows="1" class="oikeasarake1"></textarea>
+						</form>
+					</div>
+					<div id="huoneluku-2_1_6">
+						<form>
+							<h3>2.1.6 Osakkaan ilmoittama huoneluku<span>*</span></h3>
+							<input type="text" size="47" class="oikeasarake1" required>
+						</form>
+					</div>
+				</div>
+			</div>
+			<div id="omistusta-hallintaa-ja-luovuttamista-koskevat-tiedot"> <!--Tämä div sisältää kaikki omistusta, hallintaa ja luovuttamista koskevat elementit-->
+				<div id="otsikko-2_2">
+					<h2>2.2 Omistusta, hallintaa ja luovuttamista koskevat tiedot</h2>
+				</div>
+				<div id="omistusboxi" class="boxi2">
+					<div id="2_2_1">
+						<form>
+							<h3>2.2.1 Omistustiedot</h3>
+							<br>
+							<label for="siirretty"><span>*</span>Osakkeet siirretty sähköiseen<br>osakehuoneistorekisteriin</label>
+							<input type="checkbox" name="check2" onclick="onlyOne2(this)" id="kylla2" required><label for="kylla2">kyllä</label>
+							<label for="ei" id="ei2">ei</label><input type="checkbox" name="check2" onclick="onlyOne2(this)" class="oikeacheckbox" required><br><br>
+							<label for="pinta-ala"><span>*</span>Osakeluetteloon merkityt omistajat, päivämäärä, omistusosuus<br>ja lisätiedot</label><br>
+							<textarea name="hallinta2" cols="46" rows="13" id="hallinta2" class="oikeasarake1" required></textarea>
+						</form>
+					</div>
+				</div>
+				<div id="omistusboxi-2" class="boxi2">
+					<div id="2_2_2">
+						<form>
+							<h3>2.2.2 Osakkeisiin tai huoneiston hallintaan kohdistuva käyttö- tai<br>luovutusrajoitus</h3><br>
+							<input type="text" size="47" class="oikeasarake1">
+						</form>
+					</div>
+					<div id="hallinta-2_2_3">
+						<form>
+							<h3>2.2.3 Huoneiston ottaminen yhtiön hallintaan</h3><br>
+							<label for="hallintaan-ottaminen"><span>*</span>Hallitus on päättänyt yhtiökokouksen kutsumisesta koolle<br>huoneiston ottamiseksi hallintaan</label>
+							<input type="checkbox" name="check3" onclick="onlyOne3(this)" id="kylla3" required><label for="kylla3">kyllä</label>
+							<label for="ei" id="ei3">ei</label><input type="checkbox" name="check3" onclick="onlyOne3(this)" class="oikeacheckbox" required><br><br>
+							<label for="hallintaan-ottaminen"><span>*</span>Huoneisto on päätetty yhtiökokouksessa<br>ottaa yhtiön hallintaan</label>
+							<input type="checkbox" name="check4" onclick="onlyOne4(this)" id="kylla4" required><label for="kylla4">kyllä</label>
+							<label for="ei" id="ei4">ei</label><input type="checkbox" name="check4" onclick="onlyOne4(this)" class="oikeacheckbox" required><br>
+							<label for="hallintaan-ottaminen-pvm">-päivämäärä</label>
+							<input type="text" size="37" class="oikeasarake1"><br>
+							<label for="hallintaan-ottaminen-aika">-hallinnan kestoaika</label>
+							<input type="text" size="32" class="oikeasarake1"><br>
+							<label for="hallintaan-ottaminen-lisätiedot">Haltuunottoon liittyvät lisätiedot</label>
+							<textarea name="hallinta3" cols="24" rows="2" class="oikeasarake1"></textarea><br><br>
+							<label for="vuokralle"><span>*</span>Yhtiö on antanut huoneiston vuokralle</label>
+							<input type="checkbox" name="check5" onclick="onlyOne5(this)" id="kylla5" required><label for="kylla5">kyllä</label>
+							<label for="ei" id="ei5">ei</label><input type="checkbox" name="check5" onclick="onlyOne5(this)" class="oikeacheckbox" required>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<button id="check">Lähetä</button>
+</body>
+<script>
+	
+	//Tämän scriptin sisältämät funktiot käy läpi jokaisen kyllä/ei kohdan ja antaa valita vain yhden ruudun
+
+	function onlyOne(checkbox) {
+    var checkboxes = document.getElementsByName('check')
+    checkboxes.forEach((item) => {
+        if (item !== checkbox) item.checked = false
+    })
+}
+	
+	function onlyOne1(checkbox) {
+    var checkboxes = document.getElementsByName('check1')
+    checkboxes.forEach((item) => {
+        if (item !== checkbox) item.checked = false
+    })
+}
+
+function onlyOne2(checkbox) {
+    var checkboxes = document.getElementsByName('check2')
+    checkboxes.forEach((item) => {
+        if (item !== checkbox) item.checked = false
+    })
+}
+
+function onlyOne3(checkbox) {
+    var checkboxes = document.getElementsByName('check3')
+    checkboxes.forEach((item) => {
+        if (item !== checkbox) item.checked = false
+    })
+}
+
+function onlyOne4(checkbox) {
+    var checkboxes = document.getElementsByName('check4')
+    checkboxes.forEach((item) => {
+        if (item !== checkbox) item.checked = false
+    })
+}
+
+function onlyOne5(checkbox) {
+    var checkboxes = document.getElementsByName('check5')
+    checkboxes.forEach((item) => {
+        if (item !== checkbox) item.checked = false
+    })
+}
+</script>
+<script type="text/javascript">
+
+	//Tämän scriptin sisältämät functiot tarkistaa onko vaaditut kentät täytetty ja tarvittaessa lähettää alertin "täytä tähdellä merkityt kentät"
+
+    document.getElementById("check").onclick = function() {
+	var requiredCheckboxes = document.querySelectorAll('input[type="checkbox"][required]');
+	var requiredInputs = document.querySelectorAll('input[type="text"][required], textarea[required]');
+	var checkedCount = 0;
+	var isValid = true;
+
+		for (var i = 0; i < requiredCheckboxes.length; i++) {
+  			if (requiredCheckboxes[i].checked) {
+    			checkedCount++;
+  			}
+		}
+
+		if (checkedCount < 6) {
+			isValid = false;
+  			alert('Täytä tähdellä merkityt kentät');
+		}
+
+		for (var i = 0; i < requiredInputs.length; i++) {
+  			if (requiredInputs[i].value.trim() === "") {
+    			isValid = false;
+    			break;
+			}
+		}
+
+		if (!isValid) {
+			alert('Täytä tähdellä merkityt kentät');
+		}
+
+		else  {
+			alert('Tiedot lähetetty onnistuneesti eteenpäin');
+		}
+  	}
+	
+	  
+</script>
+<script>
+	
+	//Tämän scripti päivittää lomakkeen päivämäärän automaattisesti nykyiseen päivään
+
+	var dateField = document.getElementById("dateField");
+	var currentDate = new Date();
+	dateField.value = currentDate.toISOString().substring(0, 10);
+
+</script>
+</html>
